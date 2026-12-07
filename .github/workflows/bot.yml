@@ -1,0 +1,33 @@
+
+name: KurdistanV44 Bot
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Paketleri yükle
+        run: npm install
+
+      - name: Botu başlat
+        run: npm start
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          LOG_CHANNEL_ID: ${{ secrets.LOG_CHANNEL_ID }}
+          MUTE_ROLE_ID: ${{ secrets.MUTE_ROLE_ID }}
+          JAIL_ROLE_ID: ${{ secrets.JAIL_ROLE_ID }}
+          OP_ROLE_ID: ${{ secrets.OP_ROLE_ID }}
